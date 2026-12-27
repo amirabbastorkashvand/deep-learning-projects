@@ -69,7 +69,7 @@ The CNN correctly classified 9,905 of the 10,000 test images (99.05%). The noteb
 - Tested inference on a sample test image.
 - Included a random-noise experiment to illustrate that a classifier's softmax score should not be interpreted as reliable confidence on out-of-distribution inputs.
 
-**Model checkpoint:** [`mnist_cnn.pth`](./mnist_cnn.pth) (add this file to the repository to enable standalone checkpoint loading).
+**Model checkpoint:** [`mnist_cnn.pth`](./mnist_cnn.pth) (available in this repository for checkpoint loading).
 
 #### Technologies and tools
 
