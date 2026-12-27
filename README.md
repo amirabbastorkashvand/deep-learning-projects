@@ -131,6 +131,61 @@ deep-learning-projects/
 └── mnist_cnn.pth
 ```
 
+
+---
+
+### 3. Fashion-MNIST Image Generation using DCGAN
+
+**Notebook:** [`Fashion-MNIST Image Generation using DCGAN.ipynb`](./Fashion-MNIST%20Image%20Generation%20using%20DCGAN.ipynb)
+
+An implementation of a Deep Convolutional Generative Adversarial Network (DCGAN) trained on Fashion-MNIST to generate synthetic grayscale clothing images.
+
+The notebook builds a Generator and a Discriminator and trains them adversarially. It also explores generated samples across training epochs, latent-space interpolation, and nearest-neighbor comparisons against real training images.
+
+#### Dataset and methodology
+
+- Fashion-MNIST training dataset
+- 28×28 grayscale images across 10 clothing categories
+- Image normalization to the range [-1, 1]
+- Mini-batch training with PyTorch DataLoader
+- Adversarial training with Binary Cross-Entropy with Logits
+- Adam optimizers for both Generator and Discriminator
+- Fixed latent vectors for tracking generation progress
+- Training for 25 epochs
+
+#### Model and experiments
+
+- DCGAN Generator based on fully connected and transposed convolution layers
+- Convolutional Discriminator with LeakyReLU activations
+- Batch normalization and weight initialization
+- Generator output inspection at different training stages
+- Latent-space interpolation between noise vectors
+- Nearest-neighbor inspection to compare generated samples with real images
+- Saving and reloading the trained Generator checkpoint
+
+**Generator checkpoint:** [`fashion_generator.pth`](./fashion_generator.pth)
+
+#### Training snapshot
+
+At the end of epoch 25, the notebook records:
+- Discriminator loss: 1.285
+- Generator loss: 0.822
+- Mean discriminator output on real images: 0.54
+- Mean discriminator output on generated images: 0.46
+
+These loss values are training diagnostics, not standalone measures of image quality. Visual inspection is included in the notebook.
+
+#### Technologies and tools
+
+- Python
+- PyTorch
+- Torchvision
+- NumPy
+- Matplotlib
+- Jupyter Notebook
+
+> **Project scope:** This is an experimental DCGAN implementation for generating 28×28 Fashion-MNIST-style grayscale images. Generated samples may contain artifacts; the model is a learning project rather than a production image-generation system.
+
 ## Learning goals
 
 - Build a practical understanding of PyTorch fundamentals.
