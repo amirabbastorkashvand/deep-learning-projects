@@ -36,6 +36,51 @@ I typed and executed the code myself while learning the concepts through guided 
 - Matplotlib
 - Jupyter Notebook
 
+---
+
+### 2. Handwritten Digit Classification with ANN and CNN
+
+**Notebook:** [`mnist_digit_classification_ann_cnn.ipynb`](./mnist_digit_classification_ann_cnn.ipynb)
+
+A hands-on image classification project using the MNIST handwritten digit dataset. I independently implemented and ran the project, training and comparing a fully connected Artificial Neural Network (ANN) and a Convolutional Neural Network (CNN).
+
+#### Dataset and methodology
+
+- MNIST dataset: 60,000 training images and 10,000 test images
+- Training/validation split: 50,000 training and 10,000 validation samples
+- Normalization based on the training data
+- Mini-batch loading with PyTorch DataLoader
+- Adam optimizer and validation-loss-based best checkpoint selection
+- Final test evaluation after training
+
+#### Models and results
+
+| Model | Architecture | Validation accuracy | Test accuracy | Parameters |
+|---|---|---:|---:|---:|
+| ANN | Flatten + Linear (128) + ReLU + Linear (10) | 97.27% | 97.37% | 101,770 |
+| CNN | Two convolutional blocks with pooling + fully connected classifier | 98.93% | 99.05% | 206,922 |
+
+The CNN correctly classified 9,905 of the 10,000 test images (99.05%). The notebook also evaluates class-wise precision and recall, builds a confusion matrix, and inspects high-confidence misclassifications.
+
+#### Additional implementation details
+
+- Saved and reloaded the trained CNN state dictionary.
+- Implemented prediction for 28×28 input images.
+- Tested inference on a sample test image.
+- Included a random-noise experiment to illustrate that a classifier's softmax score should not be interpreted as reliable confidence on out-of-distribution inputs.
+
+**Model checkpoint:** [`mnist_cnn.pth`](./mnist_cnn.pth) (add this file to the repository to enable standalone checkpoint loading).
+
+#### Technologies and tools
+
+- Python
+- PyTorch
+- Torchvision
+- NumPy
+- Matplotlib
+- scikit-learn
+- Jupyter Notebook
+
 #### How to run
 
 1. Clone this repository:
@@ -58,36 +103,41 @@ I typed and executed the code myself while learning the concepts through guided 
    source .venv/bin/activate
    ```
 
-3. Install Jupyter, NumPy, and Matplotlib:
+3. Install the dependencies:
    ```bash
-   python -m pip install jupyter numpy matplotlib
+   python -m pip install jupyter numpy matplotlib scikit-learn
    ```
 
-4. Install PyTorch using the instructions for your operating system and hardware on the [official PyTorch website](https://pytorch.org/get-started/locally/).
+4. Install PyTorch and Torchvision for your operating system and hardware using the [official PyTorch installation guide](https://pytorch.org/get-started/locally/).
 
 5. Start Jupyter:
    ```bash
    jupyter notebook
    ```
 
-6. Open `pytorch_fundamentals_linear_regression.ipynb` and run the notebook cells.
+6. Open the relevant notebook and run its cells. The MNIST dataset is downloaded automatically by Torchvision if it is not already present.
 
-> **Project context:** This is an educational, instructor-guided learning project. The code was typed and executed by me as part of the learning process. It is presented as a practical learning exercise, not as an independently developed production-ready model.
+> **Note:** The custom `my_digit.png` inference example is optional and requires you to provide that image. The noise experiment is illustrative only; the model is trained for handwritten MNIST digits, not arbitrary noise or other out-of-distribution inputs.
+
+> **Project context:** The first project is an instructor-guided learning exercise. The MNIST classification project was independently implemented by me.
 
 ## Repository structure
 
 ```text
 deep-learning-projects/
 ├── README.md
-└── pytorch_fundamentals_linear_regression.ipynb
+├── pytorch_fundamentals_linear_regression.ipynb
+├── mnist_digit_classification_ann_cnn.ipynb
+└── mnist_cnn.pth
 ```
 
 ## Learning goals
 
 - Build a practical understanding of PyTorch fundamentals.
 - Understand how gradients and automatic differentiation support model training.
-- Practice structuring, training, evaluating, and saving a basic machine learning model.
-- Continue developing hands-on deep learning skills through future projects.
+- Implement and compare neural network architectures for image classification.
+- Practice training, validating, evaluating, saving, and loading deep learning models.
+- Continue developing hands-on deep learning skills through practical projects.
 
 ---
 
